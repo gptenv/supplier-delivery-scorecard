@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "through_day": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100000
+    },
+    "lines": {
+      "maxItems": 150,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "line": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "due_day": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100000
+          },
+          "ordered_units": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100000000
+          },
+          "receipts": {
+            "maxItems": 50,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "day": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 100000
+                },
+                "units": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 100000000
+                }
+              },
+              "required": [
+                "day",
+                "units"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "line",
+          "due_day",
+          "ordered_units",
+          "receipts"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "through_day",
+    "lines"
+  ],
+  "additionalProperties": false
+}
